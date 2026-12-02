@@ -68,7 +68,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 	if is_valid_id(new_text):
 		action = queue_day_input.bind(get_day(new_text), get_part(new_text))
 	elif new_text[0] == "_" and is_valid_id(new_text.trim_prefix("_")):
-		action = log_message.bind(call_day(new_text.trim_prefix("_")))
+		action = log_day.bind(new_text.trim_prefix("_"))
 	else:
 		var cmd: String = new_text.get_slice(" ", 0)
 		var parameters: Array[String]
@@ -77,7 +77,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 		
 		if is_valid_id(cmd):
 			var split := new_text.split(" ")
-			action = log_message.bind(call_day(split[0], split[1]))
+			action = log_day.bind(split[0], split[1])
 		elif cmd in commands and not cmd.begins_with("_"):
 			commands.callv(cmd, parameters)
 		else:
@@ -122,6 +122,10 @@ static func is_valid_id(id: String) -> bool:
 			return split[0].is_valid_int() and split[1].is_valid_int()
 		_:
 			return false
+
+
+func log_day(id: String, value: String = "") -> void:
+	log_message(call_day(id, value))
 
 
 func call_day(id: String, value: String = "") -> Variant:
